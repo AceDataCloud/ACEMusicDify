@@ -19,7 +19,9 @@ Saving credentials performs a read-only task-history check. The plugin sends req
 
 | Action | Inputs or result |
 | --- | --- |
-| Create song from idea | Prompt and optional ACE Music model. |
+| Create song from idea | Prompt and optional model. To use a reference with v1.1, supply its asset ID and type together. |
+| Import reference asset | MIDI, image or video type and a public HTTPS URL. Save the import task ID, then take the asset ID from its successful result. Availability depends on the enabled type. |
+| Get / list reference assets | Free authenticated lookup by asset ID, or paginated history with an optional type filter. |
 | Create song from lyrics | Lyrics, style and title. |
 | Import reference MP3 | Public HTTPS MP3 URL. Save the delivered track ID. |
 | Cover a track | One owned track ID, lyrics and style. |

@@ -25,6 +25,13 @@ class ContractTests(TestCase):
                 },
             )
 
+    def test_reference_generation_requires_matching_fields_and_model(self):
+        ref = {"prompt": "Make a song", "asset_id": "a", "asset_type": "image"}
+        self.assertEqual(build_request("generate", ref)[1]["asset_id"], "a")
+        for bad in [{**ref, "asset_id": ""}, {**ref, "asset_type": "mp3"}, {**ref, "model": "acemusic-v1"}]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                build_request("generate", bad)
+
     @patch("client.requests.post")
     def test_preserve_partial_result_and_original_task(self, post):
         result = {
