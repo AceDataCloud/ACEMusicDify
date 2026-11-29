@@ -7,9 +7,9 @@ from dify_plugin.entities.tool import ToolRuntime
 
 
 class HostTest(TestCase):
-    def test_real_sdk_resolves_nine_tools_and_dispatches_query(self):
+    def test_real_sdk_resolves_tools_and_dispatches_query(self):
         registry = PluginRegistration(DifyPluginEnv())
-        self.assertEqual(len(registry.tools_mapping["acemusic"][2]), 9)
+        self.assertEqual(len(registry.tools_mapping["acemusic"][2]), 12)
         tool_cls = registry.get_tool_cls("acemusic", "acemusic_retrieve")
         runtime = ToolRuntime(
             credentials={"acedata_bearer_token": "fixture"},

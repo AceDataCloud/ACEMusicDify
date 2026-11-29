@@ -35,6 +35,9 @@ tools:
 - tools/retrieve.yaml
 - tools/batch.yaml
 - tools/history.yaml
+- tools/upload_asset.yaml
+- tools/get_asset.yaml
+- tools/list_assets.yaml
 extra:
   python:
     source: provider/acemusic.py
