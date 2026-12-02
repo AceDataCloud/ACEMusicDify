@@ -13,7 +13,7 @@ python3 -m unittest discover
 dify plugin package . -o ../acemusic.difypkg
 ```
 
-Get an [application API key](https://platform.acedata.cloud/console/applications) with ACE Music access. Enter the raw key in the host's credential setting or server environment. Keep keys out of prompts, shared workflows and commits.
+Get an [application API key](https://platform.acedata.cloud/console/applications) with ACE Music access. On the **General Application** card, if no key is shown, select **Create API Key**, then copy the key shown. For a separate key, use **Manage Keys → Create**. For a dedicated application, use **Keys** to copy or create its key. Enter the raw key in the host's credential setting or server environment. Keep keys out of prompts, shared workflows and commits.
 
 Saving credentials performs a read-only task-history check. The plugin sends requests to the fixed HTTPS endpoint at `api.acedata.cloud`; reference MP3 URLs are passed to that API for the requested import.
 
