@@ -2,7 +2,9 @@
 
 Create songs from an idea or your own lyrics, and use a reference track or media asset to guide the next song.
 
-[Simplified Chinese](https://github.com/AceDataCloud/ACEMusicDify/blob/main/readme/README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/024e09b4-52cf-5e98-a91a-efedf43104c4?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [Download workflows](#4-create-your-first-song)
+[Simplified Chinese](https://github.com/AceDataCloud/ACEMusicDify/blob/main/readme/README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/024e09b4-52cf-5e98-a91a-efedf43104c4?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+
+> **Create your first song.** Install Ace Media and Tools from the Marketplace and configure your Ace API key. Import [Create a song](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-quickstart.dify.yml) and [Retrieve the task](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-task-lookup.dify.yml) in Studio. Run creation once, then look up its `task_id`. Play the links in `task_result.response.data[].audio_url`. For the standalone plugin, use the local-package templates below.
 
 ## 1. Install ACE Music
 
@@ -47,8 +49,8 @@ Leave the reference asset fields empty for this first song. Keep **Retry on Fail
 
 | Installed plugin | Create once | Check the same task |
 |---|---|---|
-| ACE Music local package | [Create your first song](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/main/docs/quickstart.dify.yml) | [Retrieve a song task](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/main/docs/task-lookup.dify.yml) |
-| Ace Media and Tools | [Create your first song](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-quickstart.dify.yml) | [Retrieve a song task](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-task-lookup.dify.yml) |
+| Ace Media and Tools | [Create your first song](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-quickstart.dify.yml) | [Retrieve a song task](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-task-lookup.dify.yml) |
+| ACE Music local package | [Create your first song](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/v0.2.7/docs/quickstart.dify.yml) | [Retrieve a song task](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/v0.2.7/docs/task-lookup.dify.yml) |
 
 In Studio, choose **Create App → Import DSL File** for each YAML file. Select your saved Dify credential on the tool node before running.
 
