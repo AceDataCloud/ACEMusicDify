@@ -2,7 +2,9 @@
 
 用创意或自己的歌词生成歌曲，也可以用已有音轨或参考素材引导创作。
 
-[English](https://github.com/AceDataCloud/ACEMusicDify/blob/main/README.md) · [服务和价格](https://platform.acedata.cloud/services/024e09b4-52cf-5e98-a91a-efedf43104c4?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [下载工作流](#4-生成第一首歌)
+[English](https://github.com/AceDataCloud/ACEMusicDify/blob/main/README.md) · [服务和价格](https://platform.acedata.cloud/services/024e09b4-52cf-5e98-a91a-efedf43104c4?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+
+> **第一次生成歌曲**：从 Marketplace 安装 Ace Media and Tools 后，先配置 Ace API Key，再导入[生成歌曲](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-quickstart.dify.yml)和[查询原任务](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-task-lookup.dify.yml)。生成只运行一次，再用返回的 `task_id` 查询。音频链接在 `task_result.response.data[].audio_url`。独立版请使用下文的本地包模板。
 
 ## 1. 安装 ACE Music
 
@@ -47,8 +49,8 @@ A gentle acoustic folk song about coming home at sunrise, with an intimate vocal
 
 | 已安装插件 | 提交一次 | 查询原任务 |
 |---|---|---|
-| ACE Music 本地包 | [生成第一首歌](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/main/docs/quickstart.dify.yml) | [查询歌曲任务](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/main/docs/task-lookup.dify.yml) |
-| Ace Media and Tools | [生成第一首歌](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-quickstart.dify.yml) | [查询歌曲任务](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-task-lookup.dify.yml) |
+| Ace Media and Tools | [生成第一首歌](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-quickstart.dify.yml) | [查询歌曲任务](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-task-lookup.dify.yml) |
+| ACE Music 本地包 | [生成第一首歌](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/v0.2.7/docs/quickstart.dify.yml) | [查询歌曲任务](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/v0.2.7/docs/task-lookup.dify.yml) |
 
 在 Studio 选择 **Create App → Import DSL File**，分别导入两个 YAML 文件。运行前在工具节点选择保存好的 Dify 凭据。
 
