@@ -27,8 +27,6 @@ Configure the credential in the plugin you installed and use the workflows for t
 
 3. For a separate key, choose a name and set expiration or usage limits as needed. With **Allowed APIs** enabled, allow `/acemusic/audios` and `/acemusic/tasks` for the first workflow. Also allow `/v1/models` if you use Ace Media and Tools, `/acemusic/lyrics` for lyrics, and `/acemusic/assets` for reference assets.
 
-![Create a separate application key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
 ## 3. Authorize the tool in Dify
 
 Open **Integrations → Tools**, select **ACE Music** or **Ace Media and Tools**, then open **API Key Authorization Configuration**. Give the credential a name, paste the raw application key into **Ace Data Cloud Bearer Token**, choose who can use it, then select **Save**. Paste the key string without the `Bearer ` prefix or quotation marks. Keep it in Dify's credential settings.
