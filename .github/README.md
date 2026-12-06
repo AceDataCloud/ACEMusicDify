@@ -2,35 +2,94 @@
 
 # ACE Music for Dify
 
-[Simplified Chinese](README_zh_Hans.md)
+Create songs from an idea or your own lyrics, and use a reference track or media asset to guide the next song.
 
-Source: [AceDataCloud/ACEMusicDify](https://github.com/AceDataCloud/ACEMusicDify). Contact: [dev@acedata.cloud](mailto:dev@acedata.cloud).
+[Simplified Chinese](README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/024e09b4-52cf-5e98-a91a-efedf43104c4?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [Download workflows](#4-create-your-first-song)
 
-Generate songs and lyrics, import reference assets, and retrieve completed tracks in Dify.
+## 1. Install ACE Music
 
-For a Marketplace installation, use the **ACE Music** tools in [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media). The independent author package can be installed under **Local Package** in workspaces that allow it.
+Download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/ACEMusicDify/releases/latest). In a Dify workspace that allows local packages, open **Plugins → Install Plugins → Local Package** and select the download.
 
-## Setup
+For a Marketplace installation, use the ACE Music tools in [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media). Configure the credential in the package you installed and use the workflow downloads for that package.
 
-1. Download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/ACEMusicDify/releases) and open **Plugins → Install → Local Package**. For the Marketplace version, install Ace Media and Tools instead.
-2. Get an [application API key](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen) with ACE Music access. In **General Application**, select **Create API Key** if needed, then copy the key. Use **Manage Keys → Create** for a separate restricted key.
-3. Open **Integrations → Tools → ACE Music** or **Ace Media and Tools**, and enter the raw key in the provider's credential field. Keep it out of prompts, shared workflows, and commits. Dify needs outbound HTTPS access to `api.acedata.cloud`.
+## 2. Get an API key
 
-Saving credentials for the standalone plugin reads task history. The plugin sends your key and chosen inputs to Ace Data Cloud. [Privacy policy](https://github.com/AceDataCloud/ACEMusicDify/blob/main/PRIVACY.md)
+1. Sign in to [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen). If the card is missing, select **Initialize General Application**.
+2. On **General Application**, select **Create API Key** if needed, then copy the key. An application key must have access to ACE Music. Select **Manage Keys → Create** to create a separate key for Dify.
 
-## Usage
+![Copy a key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-| Action | Inputs or result |
-| --- | --- |
-| Create song from idea | Prompt and optional model. To use a reference with v1.1, supply its asset ID and type together. |
-| Import reference asset | MIDI, image or video type and a public HTTPS URL. Save the import task ID, then take the asset ID from its successful result. Availability depends on the enabled type. |
-| Get / list reference assets | Free authenticated lookup by asset ID, or paginated history with an optional type filter. |
-| Create song from lyrics | Lyrics, style and title. |
-| Import reference MP3 | Public HTTPS MP3 URL. Save the delivered track ID. |
-| Cover a track | One owned track ID, lyrics and style. |
-| Blend two tracks | Two distinct compatible owned track IDs, lyrics and style. |
-| Generate lyrics | Prompt and optional style. Returns lyrics or a pending task ID. |
-| Retrieve task / multiple tasks | Use the original task IDs. |
-| List task history | Optional page and items per page. |
+3. For a separate key, choose a name and set expiration or usage limits as needed. With **Allowed APIs** enabled, allow `/acemusic/audios` and `/acemusic/tasks` for the first workflow. Also allow `/v1/models` if you use Ace Media and Tools, `/acemusic/lyrics` for lyrics, and `/acemusic/assets` for reference assets.
 
-Audio creation, reference import and writing lyrics are separately priced. Use the creation tool once, save its `task_id`, then retrieve the same task. If the connection breaks before a task ID arrives, inspect task history before resubmitting. The task state and `response` carry completion and partial failures. A partial result can contain one usable track. Play delivered tracks from `response.data[].audio_url`. Read [ACE Music API documentation](https://github.com/AceDataCloud/ACEMusicAPI) and [current pricing](https://platform.acedata.cloud/services/024e09b4-52cf-5e98-a91a-efedf43104c4?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
+![Create a separate application key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
+
+## 3. Authorize the tool in Dify
+
+Open **Integrations → Tools**, select **ACE Music** or **Ace Media and Tools**, then open **API Key Authorization Configuration**. Give the credential a name, paste the raw application key into **Ace Data Cloud Bearer Token**, choose who can use it, then select **Save**. Paste the key string without the `Bearer ` prefix or quotation marks. Keep it in Dify's credential settings.
+
+ACE Music checks task history on Save. Ace Media and Tools reads the model catalog on Save. Dify needs outbound HTTPS access to `api.acedata.cloud`.
+
+## 4. Create your first song
+
+In **Studio**, create a **Workflow**. Connect **Start → Create song from idea → Output**, choose `acemusic-v1.1` for **Model**, and enter this example in **Music or lyrics idea**.
+
+```text
+A gentle acoustic folk song about coming home at sunrise, with an intimate vocal and warm guitars.
+```
+
+![Song creation node settings in Dify](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/main/_assets/tutorial/create-song.png)
+
+Leave the reference asset fields empty for this first song. Keep **Retry on Failure** off on the creation node. Map its `task_id` (String) to **Output**, then run the workflow once and copy the returned ID. This submits one paid generation request.
+
+| Installed plugin | Create once | Check the same task |
+|---|---|---|
+| ACE Music local package | [Create your first song](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/main/docs/quickstart.dify.yml) | [Retrieve a song task](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/main/docs/task-lookup.dify.yml) |
+| Ace Media and Tools | [Create your first song](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-quickstart.dify.yml) | [Retrieve a song task](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-task-lookup.dify.yml) |
+
+In Studio, choose **Create App → Import DSL File** for each YAML file. Select your saved Dify credential on the tool node before running.
+
+## 5. Retrieve and play the result
+
+In a second workflow, connect **Start → Retrieve task → Output**. Add a String input named `task_id` in Start and select it using the variable picker in **Task ID**. Map **Retrieve task → result** to an Object output named `task_result`.
+
+Enter the ID from the creation run. If `task_result.state` still shows a processing state, wait and run only the lookup workflow again. A successful song generation normally delivers two candidates. Play the URLs in `task_result.response.data[].audio_url`. For `partial_failed`, the same list can contain a playable candidate.
+
+Open **Detail → Output** in Test Run to see the complete output object.
+
+![Dify task lookup output with an example audio URL](https://raw.githubusercontent.com/AceDataCloud/ACEMusicDify/main/_assets/tutorial/task-output.png)
+
+A completed lookup has this shape, with example IDs and URLs.
+
+```json
+{
+  "task_id": "example-song-task",
+  "task_result": {
+    "id": "example-song-task",
+    "state": "succeeded",
+    "response": {
+      "success": true,
+      "status": "succeeded",
+      "data": [
+        {"audio_url": "https://example.com/track-1.mp3"},
+        {"audio_url": "https://example.com/track-2.mp3"}
+      ]
+    }
+  }
+}
+```
+
+## More ways to create
+
+Use **Create song from lyrics** when you already have lyrics, a style and a title. **Import reference MP3** returns a track ID you can use for covers or blends. For MIDI, image or video references, import the asset first, check the import task, then pass the completed asset's ID and matching type to **Create song from idea** with `acemusic-v1.1`. Check availability for your reference type. [All 12 tools](https://github.com/AceDataCloud/ACEMusicDify/blob/main/CAPABILITIES.md) · [Reference workflow examples](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md)
+
+## Troubleshooting
+
+| What you see | What to check |
+|---|---|
+| Save fails or returns 401/403 | Check the raw application key, service access, expiration and the Allowed APIs listed above. Check account balance if generation fails. |
+| Invalid parameter / 400 | For the first song, supply a prompt and choose `acemusic-v1.1`. With references, supply an owned asset ID and its matching type together. For a cover or blend, use track IDs. |
+| Task is still running | Query the original ID in the lookup workflow. Task lookup is free. |
+| 429, timeout or no new task ID | Reduce concurrency. Check **List task history** before repeating creation to avoid a duplicate charge. |
+| A track has no audio URL | Check the original task's state and `response.status`. Open available links from completed tracks and pass the task ID to support if needed. |
+
+The plugin sends inputs and the key to Ace Data Cloud. Generation, lyrics and imports follow current service pricing. Use source material you are authorized to process. [Privacy](https://github.com/AceDataCloud/ACEMusicDify/blob/main/PRIVACY.md) · [API documentation](https://github.com/AceDataCloud/ACEMusicAPI) · [Report a problem](https://github.com/AceDataCloud/ACEMusicDify/issues) · dev@acedata.cloud
