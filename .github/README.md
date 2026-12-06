@@ -2,22 +2,23 @@
 
 # ACE Music for Dify
 
+[Simplified Chinese](README_zh_Hans.md)
+
 Source: [AceDataCloud/ACEMusicDify](https://github.com/AceDataCloud/ACEMusicDify). Contact: [dev@acedata.cloud](mailto:dev@acedata.cloud).
 
-Package the plugin and import its local .difypkg under Plugins → Install → Local Package. Set the application API key on the ACE Music provider.
+Generate songs and lyrics, import reference assets, and retrieve completed tracks in Dify.
 
 For a Marketplace installation, use the **ACE Music** tools in [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media). The independent author package can be installed under **Local Package** in workspaces that allow it.
 
-```sh
-python3 -m pip install -r requirements.txt
-python3 scripts/fetch_icon.py
-python3 -m unittest discover
-dify plugin package . -o ../acemusic.difypkg
-```
+## Setup
 
-Get an [application API key](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen) with ACE Music access. On the **General Application** card, if no key is shown, select **Create API Key**, then copy the key shown. For a separate key, use **Manage Keys → Create**. For a dedicated application, use **Keys** to copy or create its key. Enter the raw key in the host's credential setting or server environment. Keep keys out of prompts, shared workflows and commits.
+1. Download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/ACEMusicDify/releases) and open **Plugins → Install → Local Package**. For the Marketplace version, install Ace Media and Tools instead.
+2. Get an [application API key](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen) with ACE Music access. In **General Application**, select **Create API Key** if needed, then copy the key. Use **Manage Keys → Create** for a separate restricted key.
+3. Open **Integrations → Tools → ACE Music** or **Ace Media and Tools**, and enter the raw key in the provider's credential field. Keep it out of prompts, shared workflows, and commits. Dify needs outbound HTTPS access to `api.acedata.cloud`.
 
-Saving credentials performs a read-only task-history check. The plugin sends requests to the fixed HTTPS endpoint at `api.acedata.cloud`; reference MP3 URLs are passed to that API for the requested import.
+Saving credentials for the standalone plugin reads task history. The plugin sends your key and chosen inputs to Ace Data Cloud. [Privacy policy](https://github.com/AceDataCloud/ACEMusicDify/blob/main/PRIVACY.md)
+
+## Usage
 
 | Action | Inputs or result |
 | --- | --- |
