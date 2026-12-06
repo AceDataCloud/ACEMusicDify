@@ -4,7 +4,7 @@ Source: [AceDataCloud/ACEMusicDify](https://github.com/AceDataCloud/ACEMusicDify
 
 Package the plugin and import its local .difypkg under Plugins → Install → Local Package. Set the application API key on the ACE Music provider.
 
-This source release is not listed or verified on Dify Marketplace. Use your workspace's permitted local-plugin installation flow; official distribution is being consolidated with the Ace media tools.
+For a Marketplace installation, use the **ACE Music** tools in [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media). The independent author package can be installed under **Local Package** in workspaces that allow it.
 
 ```sh
 python3 -m pip install -r requirements.txt
@@ -13,7 +13,7 @@ python3 -m unittest discover
 dify plugin package . -o ../acemusic.difypkg
 ```
 
-Get an [application API key](https://platform.acedata.cloud/console/applications) with ACE Music access. On the **General Application** card, if no key is shown, select **Create API Key**, then copy the key shown. For a separate key, use **Manage Keys → Create**. For a dedicated application, use **Keys** to copy or create its key. Enter the raw key in the host's credential setting or server environment. Keep keys out of prompts, shared workflows and commits.
+Get an [application API key](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) with ACE Music access. On the **General Application** card, if no key is shown, select **Create API Key**, then copy the key shown. For a separate key, use **Manage Keys → Create**. For a dedicated application, use **Keys** to copy or create its key. Enter the raw key in the host's credential setting or server environment. Keep keys out of prompts, shared workflows and commits.
 
 Saving credentials performs a read-only task-history check. The plugin sends requests to the fixed HTTPS endpoint at `api.acedata.cloud`; reference MP3 URLs are passed to that API for the requested import.
 
@@ -30,4 +30,4 @@ Saving credentials performs a read-only task-history check. The plugin sends req
 | Retrieve task / multiple tasks | Use the original task IDs. |
 | List task history | Optional page and items per page. |
 
-Audio creation, reference import and writing lyrics are separately priced. Use the creation tool once, save its `task_id`, then retrieve the same task. If the connection breaks before a task ID arrives, inspect task history before resubmitting. The task state and `response` carry completion and partial failures. A partial result can contain one usable track. Play delivered tracks from `response.data[].audio_url`. Read [ACE Music API documentation](https://github.com/AceDataCloud/ACEMusicAPI) and [current pricing](https://platform.acedata.cloud/services/024e09b4-52cf-5e98-a91a-efedf43104c4).
+Audio creation, reference import and writing lyrics are separately priced. Use the creation tool once, save its `task_id`, then retrieve the same task. If the connection breaks before a task ID arrives, inspect task history before resubmitting. The task state and `response` carry completion and partial failures. A partial result can contain one usable track. Play delivered tracks from `response.data[].audio_url`. Read [ACE Music API documentation](https://github.com/AceDataCloud/ACEMusicAPI) and [current pricing](https://platform.acedata.cloud/services/024e09b4-52cf-5e98-a91a-efedf43104c4?utm_source=dify&utm_medium=referral&utm_campaign=evergreen).
