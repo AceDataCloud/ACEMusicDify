@@ -27,8 +27,6 @@
 
 3. 单独建 Key 时，填名称并按需设置有效期和用量限制。若开启 **允许的 API**，首次生成与查询需要 `/acemusic/audios` 和 `/acemusic/tasks`。使用 Ace Media and Tools 时还需允许 `/v1/models`；使用歌词或参考素材时分别允许 `/acemusic/lyrics`、`/acemusic/assets`。
 
-![创建用于 Dify 的独立 Key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
 ## 3. 在 Dify 保存凭据
 
 打开 **Integrations → Tools**，选择实际安装的 **ACE Music** 或 **Ace 媒体与工具**，进入 **API Key Authorization Configuration（API Key 授权配置）**。填授权名称，将原始应用 Key 粘贴到 **Ace Data Cloud Token**，确认可使用的成员后保存。粘贴时去掉 `Bearer ` 前缀和引号，Key 存在 Dify 凭据设置中。
