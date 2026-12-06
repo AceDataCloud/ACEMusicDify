@@ -6,9 +6,15 @@
 
 ## 1. 安装 ACE Music
 
-从 [GitHub Releases](https://github.com/AceDataCloud/ACEMusicDify/releases/latest) 下载 `.difypkg`。在允许安装本地包的 Dify 工作区，进入 **Plugins → Install Plugins → Local Package**，选择下载的文件。
+### 从 Dify Marketplace 安装
 
-从 Marketplace 安装时，在 [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) 中使用 ACE Music 工具。请在实际安装的插件里配置凭据，并使用该插件对应的工作流。
+在 Dify Marketplace 打开 [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)，选择 **Install（安装）** 和目标工作区，然后在该插件下使用 **ACE Music** 工具。
+
+### 本地安装
+
+若工作区允许安装本地包，从 [GitHub Releases](https://github.com/AceDataCloud/ACEMusicDify/releases/latest) 下载 `.difypkg`。在 Dify 选择 **Plugins → Install Plugins → Local Package**，上传下载的文件。 此包在 Dify 中会显示为独立的 **ACE Music** 工具插件。
+
+在所安装的插件里配置凭据，并使用与该插件对应的工作流。
 
 ## 2. 获取 API Key
 

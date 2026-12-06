@@ -8,9 +8,15 @@ Create songs from an idea or your own lyrics, and use a reference track or media
 
 ## 1. Install ACE Music
 
-Download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/ACEMusicDify/releases/latest). In a Dify workspace that allows local packages, open **Plugins → Install Plugins → Local Package** and select the download.
+### Install from Dify Marketplace
 
-For a Marketplace installation, use the ACE Music tools in [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media). Configure the credential in the package you installed and use the workflow downloads for that package.
+Open [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) in Dify Marketplace, select **Install**, and choose your workspace. Use its **ACE Music** tools in Dify.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/ACEMusicDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file. Dify shows this package as the standalone **ACE Music** tool plugin.
+
+Configure the credential in the plugin you installed and use the workflows for that plugin.
 
 ## 2. Get an API key
 
